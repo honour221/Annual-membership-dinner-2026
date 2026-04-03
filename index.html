@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Annual Membership Dinner 2026</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #8b0000 0%, #5a0000 50%, #3a0000 100%);
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 20px 60px;
+    }
+
+    .top-header {
+      text-align: center;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .org-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f0a500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .top-header h1 {
+      font-size: clamp(22px, 5vw, 32px);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .invite-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.92);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .date-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 1px;
+    }
+
+    .event-strip {
+      background: rgba(0,0,0,0.25);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      text-align: center;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .event-strip p {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.5px;
+      line-height: 1.8;
+    }
+
+    .event-strip p span { color: #f0a500; }
+
+    .card {
+      background: #f0f0f0;
+      border-radius: 24px;
+      padding: 36px 28px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    #step1 { display: block; }
+    #step2 { display: none; }
+    #step3 { display: none; }
+
+    .greeting {
+      font-size: 22px;
+      font-weight: 800;
+      color: #f0a500;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .card h2 {
+      font-size: clamp(26px, 6vw, 34px);
+      font-weight: 900;
+      color: #1a2340;
+      text-align: center;
+      margin-bottom: 32px;
+      line-height: 1.2;
+    }
+
+    .btn-yes {
+      display: block;
+      width: 100%;
+      padding: 26px 20px;
+      background: #2e8b3a;
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(46,139,58,0.35);
+      transition: background 0.2s, transform 0.15s;
+      text-align: center;
+    }
+
+    .btn-yes:hover { background: #247030; transform: translateY(-2px); }
+
+    .btn-no {
+      display: block;
+      width: 100%;
+      padding: 26px 20px;
+      background: #c0392b;
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(192,57,43,0.35);
+      transition: background 0.2s, transform 0.15s;
+      text-align: center;
+    }
+
+    .btn-no:hover { background: #a93226; transform: translateY(-2px); }
+
+    .card h2.form-title {
+      font-size: clamp(24px, 5vw, 30px);
+      margin-bottom: 28px;
+    }
+
+    .field-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1a2340;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .form-field {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      color: #333;
+      outline: none;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.06);
+      transition: border-color 0.2s;
+      margin-bottom: 20px;
+    }
+
+    .form-field::placeholder { color: #bbb; }
+    .form-field:focus { border-color: #2e8b3a; }
+    select.form-field { appearance: none; -webkit-appearance: none; cursor: pointer; }
+
+    .field-note {
+      font-size: 12px;
+      color: #888;
+      font-weight: 600;
+      margin-top: -14px;
+      margin-bottom: 20px;
+    }
+
+    .btn-continue {
+      display: block;
+      width: 100%;
+      padding: 22px 20px;
+      background: #2e8b3a;
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(46,139,58,0.35);
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 8px;
+    }
+
+    .btn-continue:hover { background: #247030; transform: translateY(-2px); }
+
+    .success-icon {
+      width: 72px; height: 72px;
+      background: #2e8b3a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 36px;
+      color: white;
+    }
+
+    .declined-icon {
+      width: 72px; height: 72px;
+      background: #c0392b;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 36px;
+      color: white;
+    }
+
+    #step3 h2 { color: #1a2340; margin-bottom: 12px; }
+
+    #step3 p {
+      font-size: 15px;
+      font-weight: 600;
+      color: #555;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    #step3 p strong { color: #2e8b3a; }
+
+    .scripture-box {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: #f9f6f0;
+      border-left: 4px solid #2e8b3a;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+
+    .scripture-box p {
+      font-style: italic;
+      color: #444;
+      font-size: 14px;
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .scripture-box span {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-weight: 800;
+      color: #1a2340;
+      font-size: 13px;
+    }
+
+    .footer-info {
+      margin-top: 32px;
+      text-align: center;
+      color: rgba(255,255,255,0.75);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.9;
+      max-width: 480px;
+    }
+
+    .footer-info a { color: #fff; }
+
+    .footer-org {
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-header">
+    <p class="org-tag">The Gideons International</p>
+    <h1>Annual Membership Dinner 2026</h1>
+    <p class="invite-text">✦ You Are Cordially Invited ✦</p>
+    <p class="date-text">Tuesday, April 21st, 2026 &nbsp;·&nbsp; 6:30 PM – 8:30 PM</p>
+  </div>
+
+  <div class="event-strip">
+    <p>
+      <span>📍 Calvary Temple Pentecostal Church</span><br/>
+      518 N Lhs Dr, Lumberton, TX 77657<br/>
+      <span>Theme: How Shall They Hear? &nbsp;·&nbsp; Romans 10:14–15</span>
+    </p>
+  </div>
+
+  <div class="card">
+
+    <div id="step1">
+      <p class="greeting">Hello there!</p>
+      <h2>Will you join us?</h2>
+      <button class="btn-yes" onclick="showForm()">YES, I'll be there! 🎉</button>
+      <button class="btn-no" onclick="showDeclined()">No, I can't make it</button>
+    </div>
+
+    <div id="step2">
+      <h2 class="form-title">Wonderful!<br/>Please confirm your details</h2>
+
+      <label class="field-label" for="fullName">Full Name *</label>
+      <input class="form-field" type="text" id="fullName" placeholder="e.g. John Smith"/>
+
+      <label class="field-label" for="phone">Phone Number</label>
+      <input class="form-field" type="tel" id="phone" placeholder="+1 (281) 896-2198"/>
+
+      <label class="field-label" for="email">Email Address</label>
+      <input class="form-field" type="email" id="email" placeholder="john@gmail.com"/>
+      <p class="field-note">Phone or Email required (at least one)</p>
+
+      <label class="field-label" for="guests">Number of Guests</label>
+      <select class="form-field" id="guests">
+        <option value="" disabled selected>Select number of guests</option>
+        <option value="1">1 – Just me</option>
+        <option value="2">2 guests</option>
+        <option value="3">3 guests</option>
+        <option value="4">4 guests</option>
+        <option value="5">5 guests</option>
+        <option value="6">6+ guests</option>
+      </select>
+
+      <button class="btn-continue" id="submitBtn" onclick="submitForm()">Continue &#8594;</button>
+    </div>
+
+    <div id="step3"></div>
+
+  </div>
+
+  <div class="footer-info">
+    <p>
+      For inquiries: <a href="tel:+12818962198">+1 (281) 896-2198</a> ||
+      <a href="tel:+14096584837">+1 (409) 658-4837</a><br/>
+      <a href="tel:+14094892683">+1 (409) 489-2683</a> ||
+      <a href="tel:+14093502767">+1 (409) 350-2767</a>
+    </p>
+    <p style="margin-top:8px">
+      Email us @: <a href="/cdn-cgi/l/email-protection#32555b56575d5c415a5340565b5c415d47465a5853414142574051535f4272555f535b5e1c515d5f"><span class="__cf_email__" data-cfemail="c2a5aba6a7adacb1aaa3b0a6abacb1adb7b6aaa8a3b1b1b2a7b0a1a3afb282a5afa3abaeeca1adaf">[email&#160;protected]</span></a>
+    </p>
+    <p class="footer-org">The Gideons International</p>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    function showForm() {
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('step2').style.display = 'block';
+    }
+
+    function showDeclined() {
+      document.getElementById('step1').style.display = 'none';
+      var s3 = document.getElementById('step3');
+      s3.style.display = 'block';
+      s3.innerHTML = '<div class="declined-icon">&#x1F614;</div><h2 style="text-align:center;margin-bottom:12px;">Sorry to hear that!</h2><p>We\'ll miss you at the <strong style="color:#c0392b">Annual Membership Dinner 2026</strong>.<br/>We hope to see you at a future event. God bless!</p>';
+    }
+
+function submitForm() {
+  var name   = document.getElementById('fullName').value.trim();
+  var phone  = document.getElementById('phone').value.trim();
+  var email  = document.getElementById('email').value.trim();
+  var guests = document.getElementById('guests').value;
+
+  // Validation
+  if (!name)            { alert('Please enter your full name.'); return; }
+  if (!phone && !email) { alert('Please enter at least a phone number or email address.'); return; }
+  if (!guests)          { alert('Please select the number of guests.'); return; }
+
+  var btn = document.getElementById('submitBtn');
+  btn.textContent = 'Submitting...';
+  btn.disabled = true;
+
+  // Prepare XHR
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', 'https://formspree.io/f/mpqoyzvl', true);
+  xhr.setRequestHeader('Content-Type', 'application/json');
+  xhr.setRequestHeader('Accept', 'application/json');
+
+  // Network error
+  xhr.onerror = function() {
+    alert('Network error. Please check your internet connection.');
+    btn.textContent = 'Continue';
+    btn.disabled = false;
+  };
+
+  // Success / Response handler
+  xhr.onload = function() {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      // Hide form
+      document.getElementById('step2').style.display = 'none';
+
+      // Show confirmation
+      var s3 = document.getElementById('step3');
+      s3.style.display = 'block';
+      s3.innerHTML = `
+        <div class="success-icon">&#x2713;</div>
+        <h2 style="text-align:center;margin-bottom:12px;">You're Confirmed!</h2>
+        <p>Thank you, <strong>${name}</strong>!<br/>
+        We look forward to seeing you on<br/>
+        <strong>Tuesday, April 21st, 2026</strong><br/>
+        at <strong>Calvary Temple Pentecostal Church</strong>.<br/><br/>
+        God bless! &#x1F64F;</p>
+        <div class="scripture-box">
+          <p>“Go ye into all the world, and preach the gospel...”</p>
+          <span>– Mark 16:15</span>
+        </div>
+      `;
+    } else {
+      alert('There was an error submitting your RSVP. Please try again.');
+      btn.textContent = 'Continue';
+      btn.disabled = false;
+    }
+  };
+
+  // Send data
+  xhr.send(JSON.stringify({
+    name: name,
+    phone: phone,
+    email: email,
+    guests: guests
+  }));
+}
+</script>
